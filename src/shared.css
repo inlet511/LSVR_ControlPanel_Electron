@@ -1,0 +1,181 @@
+.card {
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 8px;
+    padding: 10px;
+    border: 1px solid;
+    transition: all 0.3s ease;
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 100%;
+    height: 160px; /* 固定高度确保一致性 */
+}
+
+/* 在线状态 - 绿色 */
+.room-online {
+    border-color: #263f33;
+    background: linear-gradient(135deg, rgb(38, 86, 90) 0%, rgb(31,38,46) 50%, rgb(31, 35, 44) 100%);
+}
+
+/* 离线状态 - 灰色 */
+.room-offline {
+    border-color: #666666;
+    border-style: dashed;
+    background: linear-gradient(135deg, rgba(102, 102, 102, 0.1) 0%, rgba(0, 0, 0, 0.4) 100%);
+}
+
+/* VR状态 - 黄色 */
+.room-selected {
+    border-color: #64563a;
+    background: linear-gradient(135deg, rgba(255, 170, 0, 0.1) 0%, rgba(0, 0, 0, 0.4) 100%);
+}
+
+.room-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.room-icon {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0bcc95;
+}
+
+.room-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+
+.icon-online {
+    color: #00ff88;
+}
+
+.icon-offline {
+    color: #666666;
+}
+
+.icon-selected {
+    color: #ffaa00;
+}
+
+.room-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #0bcc95;
+}
+
+
+.icon-image {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+/* 根据状态设置房间标题颜色 */
+.room-online .room-title {
+    color: #2ec77f;
+}
+
+.room-offline .room-title {
+    color: #666666;
+}
+
+.room-selected .room-title {
+    color: #ffaa00;
+}
+
+.room-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.room-input {
+    margin-bottom: 0; /* 移除额外的margin */
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .card {
+        min-height: 160px;
+        height: 160px; /* 固定高度 */
+        padding: 8px;
+    }
+    
+    .card-header {
+        margin-bottom: 8px;
+    }
+    
+    .card-title {
+        font-size: 13px;
+    }
+    
+    .info-row {
+        margin-bottom: 6px;
+        font-size: 11px;
+    }
+    
+    .name-input {
+        width: 80px;
+        padding: 4px 6px;
+        font-size: 11px;
+    }
+    
+    .action-btn {
+        padding: 4px 6px;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 480px) {
+    .card {
+        min-height: 120px;
+        height: 120px; /* 固定高度 */
+        padding: 6px;
+    }
+    
+    .card-header {
+        margin-bottom: 6px;
+    }
+    
+    .card-title {
+        font-size: 12px;
+    }
+    
+    .info-row {
+        margin-bottom: 4px;
+        font-size: 10px;
+    }
+    
+    .label {
+        width: 35px;
+    }
+    
+    .name-input-container {
+        width: 70px;
+    }
+    
+    .name-input {
+        width: 70px;
+        padding: 3px 5px;
+        font-size: 10px;
+    }
+    
+    .action-btn {
+        padding: 3px 5px;
+        font-size: 10px;
+    }
+    
+    .room-actions {
+        gap: 4px;
+    }
+}
